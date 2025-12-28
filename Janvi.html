@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+            background:#f4f4f4;
+        }
+
+        /* ====== NAME TOP-LEFT (Task 1) ====== */
+        .top-bar{
+            background:#ffffff;
+            padding:10px 20px;
+        }
+        .my-name{
+            font-size:26px;
+            font-weight:bold;
+            color:#27496d;
+        }
+
+        /* ====== NAV BAR (Task 2) ====== */
+        nav{
+            background:#e0e0e0;
+            padding:8px 20px;
+        }
+        nav a{
+            margin-right:25px;
+            text-decoration:none;
+            color:#333;
+            font-size:16px;
+        }
+        nav a:hover{
+            font-weight:bold;
+            text-decoration:underline; /* hover underline */
+        }
+
+        /* ====== HOME ICON (Task 8) ====== */
+        .home-icon{
+            padding:10px 20px;
+            font-size:22px;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        section{ 
+            margin-bottom:25px; 
+        }
+
+        /* ====== ABOUT (Task 3) ====== */
+        #about img{
+            width:140px;
+            height:140px;
+            border-radius:50%;
+            object-fit:cover;
+            display:block;
+            margin-bottom:10px;
+        }
+
+        /* ====== SKILLS (Task 4) ====== */
+        .skill-item{
+            display:flex;
+            align-items:center;
+            margin-bottom:8px;
+        }
+        .skill-logo{
+            width:35px;
+            height:35px;
+            border-radius:4px;
+            margin-right:8px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:#ffffff;
+            border:1px solid #ccc;
+            font-size:18px;
+        }
+
+        /* ====== PROJECTS (Task 5) ====== */
+        .project{
+            background:#ffffff;
+            padding:10px;
+            margin-bottom:8px;
+            border-radius:4px;
+        }
+
+        /* ====== RECOMMENDATIONS (Task 6–7) ====== */
+        .recommendation{
+            background:#d9f7e1;
+            padding:10px;
+            border-radius:4px;
+            margin-bottom:8px;
+            border-left:4px solid #2b7a3d;
+        }
+
+        textarea{
+            width:100%;
+            max-width:500px;
+        }
+
+        button{
+            margin-top:6px;
+            padding:6px 14px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAME TOP-LEFT (Task 1) -->
+    <div class="top-bar">
+        <!-- yaha apna naam likh de -->
+        <span class="my-name">Panchal Janvi</span>
+    </div>
+
+    <!-- NAV BAR 4 OPTIONS (Task 2) -->
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Project details</a>
+        <a href="#skills">Skills</a>
+        <a href="#recommendations">Recommendations</a>
+    </nav>
+
+    <!-- HOME ICON (Task 8) -->
+    <div class="home-icon">🏠</div>
+
+    <div class="container">
+
+        <!-- ABOUT ME (Task 3) -->
+        <section id="about">
+            <h2>About Me</h2>
+            <!-- chahe to baad me apni image ka link daal sakta hai -->
+            <img src="my.jpg" alt="Profile picture">
+
+            <p>
+                I am a Diploma IT student who likes web development and problem solving.
+                I enjoy working with HTML, CSS and JavaScript and building small projects
+                in my free time.
+            </p>
+        </section>
+
+        <!-- SKILLS – 5 skills (2 old + 3 new) (Task 4) -->
+        <section id="skills">
+            <h2>Skills</h2>
+
+            <!-- maan le pehle sample me HTML, CSS the -->
+            <div class="skill-item">
+                <div class="skill-logo">H</div>
+                <span>HTML – structure of web pages</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-logo">C</div>
+                <span>CSS – styling and layout</span>
+            </div>
+
+            <!-- 3 NEW skills added by you -->
+            <div class="skill-item">
+                <div class="skill-logo">JS</div>
+                <span>JavaScript – basic logic and interactivity</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-logo">Py</div>
+                <span>Python – simple scripts and programs</span>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-logo">Git</div>
+                <span>Git & GitHub – version control for projects</span>
+            </div>
+        </section>
+
+        <!-- PROJECTS – 3 new projects (Task 5) -->
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="project">
+                <strong>Student Helper Website</strong><br>
+                A small site where I keep links for notes, YouTube lectures and exam dates.
+            </div>
+
+            <div class="project">
+                <strong>Daily Expense Tracker</strong><br>
+                Simple page to add daily expenses and see total amount for the day.
+            </div>
+
+            <div class="project">
+                <strong>Weather Info Page</strong><br>
+                Shows current weather of a city using a free API.
+            </div>
+        </section>
+
+        <!-- RECOMMENDATIONS (3 custom) (Task 6) -->
+        <section id="recommendations">
+            <h2>Recommendations</h2>
+
+            <div class="recommendation">
+                Janvi understands topics quickly and shows interest in learning more.
+            </div>
+            <div class="recommendation">
+                Works well in a group and completes his part of the work on time.
+            </div>
+            <div class="recommendation">
+                Writes clean and simple code that is easy to read.
+            </div>
+
+            <!-- NEW RECOMMENDATION (Task 7 + Task 9 popup) -->
+            <h3>Add a new recommendation</h3>
+            <textarea id="recText" rows="3" placeholder="Write your recommendation here"></textarea><br>
+            <button onclick="addRecommendation()">Submit</button>
+        </section>
+
+    </div>
+
+    <script>
+        // add new recommendation and show popup (Task 7 & 9)
+        function addRecommendation(){
+            var txt = document.getElementById("recText").value.trim();
+
+            if(txt === ""){
+                alert("Please type something before submitting.");
+                return;
+            }
+
+            var div = document.createElement("div");
+            div.className = "recommendation";
+            div.textContent = txt;
+
+            var section = document.getElementById("recommendations");
+            // insert just after heading so nayi wali upar aa jaye
+            section.insertBefore(div, section.children[1]);
+
+            document.getElementById("recText").value = "";
+
+            // confirmation popup (Task 9)
+            alert("Thank you for leaving a recommendation!");
+        }
+    </script>
+
+</body>
+</html>
